@@ -1,0 +1,447 @@
+@use '../../utils' as *;
+
+/*----------------------------------------*/
+/*  3.2 Rtl css here
+/*----------------------------------------*/
+
+.px-header-menu > nav > ul > li:not(:last-child) {
+	margin-left: 35px;
+	margin-right: 0;
+}
+.tp-header-dropdown nav ul li.has-dropdown > a::after {
+	margin-right: 5px;
+	margin-left: 0;
+}
+.tp-header-dropdown nav ul li .tp-submenu {
+	right: 0;
+	left: auto;
+}
+.tp-header-dropdown nav ul li.tp-menu-last .tp-submenu {
+	left: 0;
+	right: auto;
+}
+.px-header-bar {
+	margin-right: 40px;
+	margin-left: 0;
+}
+.px-hero-bg-img {
+	transform: scaleX(-1);
+}
+.px-section-subtitle i {
+	margin-left: 10px;
+	margin-right: 0;
+}
+.px-doubble-effect i {
+	margin-right: 7px;
+	margin-left: 0;
+}
+.px-service-accordion-wrap .accordion .accordion-items .accordion-header .accordion-buttons .accordion-icon {
+	left: 7px;
+	right: auto;
+}
+.px-service-thumb {
+	margin-left: 55px;
+	margin-right: 0;
+}
+.px-service-category {
+	padding-right: 50px;
+	padding-left: 0;
+    @media #{$xl,$lg,$md,$xs} {
+        padding-right: 0;
+    }
+}
+.px-award-category img {
+	margin-left: 14px;
+	margin-right: 0;
+}
+.px-footer-widget-social a:not(:last-child) {
+	margin-left: 3px;
+	margin-right: 0;
+}
+.px-footer-widget-title-sm.pre::before {
+	margin-left: 9px;
+	margin-right: 0;
+}
+.px-copyright-big-text {
+	transform: translateX(10px);
+}
+.tp-menu-close {
+	left: 7px;
+	right: auto;
+}
+.tp-offcanvas-social ul li:not(:last-child) {
+	margin-left: 8px;
+	margin-right: 0;
+}
+.px-about-3-gift-img {
+	transform: translateX(300px);
+    @media #{$xl}{
+        transform: translateX(0px);
+    }
+    @media #{$lg}{
+        transform: translateX(120px);
+    }
+    @media #{$md}{
+        transform: translateX(0px) scale(.7);
+    }
+    @media #{$xs}{
+        transform: translateX(-65px) scale(0.7);
+    }
+}
+.px-about-2-title.fs-300 em {
+	padding-left: 0;
+	padding-right: 240px;
+    @media #{$lg,$md,$xs}{
+        padding-right: 0;
+    }
+}
+.px-about-2-title.fs-300 em img {
+	right: 0%;
+	left: auto;
+}
+.px-about-2-title i {
+	transform: translateX(30px);
+    @media #{$lg} {
+        transform: translateX(-30px);
+    }
+    @media #{$md,$xs} {
+        transform: translateX(-10px);
+    }
+}
+.px-about-2-subtitle i {
+	left: 100%;
+    right: auto;
+    margin-right: 0;
+    margin-left: 15px;
+}
+.px-text-slider-item span.pl-40{
+    padding-left: 0;
+    padding-right: 40px;
+}
+.px-project-3-category span:not(:first-child) {
+	margin-right: 5px;
+	margin-left: 0;
+}
+.px-service-accordion-wrap .accordion .accordion-items .accordion-header .accordion-buttons i {
+	margin-left: 80px;
+	margin-right: 0;
+    @media #{$xs}{
+        margin-left: 50px;
+    }
+}
+.px-service-3-style .px-service-accordion-wrap .accordion .accordion-items .accordion-body {
+	padding-right: 120px;
+	padding-left: 0;
+    @media #{$xs}{
+        padding-right: 0;
+    }
+}
+.tp-offcanvas-wrapper {
+	left: 0;
+	right: auto;
+	-webkit-transform: translateX(calc(-100% + -80px));
+	-moz-transform: translateX(calc(-100% + -80px));
+	-ms-transform: translateX(calc(-100% + -80px));
+	-o-transform: translateX(calc(-100% + -80px));
+	transform: translateX(calc(-100% + -80px));
+}
+.cartmini__area {
+	left: 0;
+	right: auto;
+	-webkit-transform: translateX(calc(-100% + -80px));
+	-moz-transform: translateX(calc(-100% + -80px));
+	-ms-transform: translateX(calc(-100% + -80px));
+	-o-transform: translateX(calc(-100% + -80px));
+	transform: translateX(calc(-100% + -80px));
+}
+.px-service{
+    &-3{
+        &-video{
+            @media #{$xl}{
+                transform: scale(.7) scaleX(-1) translateY(0px) translateX(-120px);
+            }
+        }
+    }
+}
+.px-hero-5-thumb span {
+	margin-right: 10px;
+	margin-left: 0;
+}
+.px-text-slider-style-5 .px-btn-zikzak.ml-40{
+    margin-left: 0;
+    margin-right: 40px;
+}
+.px-about-5-style .px-about-4-content p span {
+	display: inline-block;
+}
+.px-capsule-title-wrapper {
+	padding: 60px 40px 0 0;
+}
+.px-project-5-btn {
+	left: 13%;
+	right: auto;
+}
+.px-project-5-title {
+	display: inline-block;
+}
+.text-effect {
+    & span.word{
+        direction: ltr !important;
+        display: inline-block;
+    }
+}
+.ar-testimonial-fraction-wrap .swiper-horizontal > .swiper-pagination-progressbar, .ar-testimonial-fraction-wrap .swiper-pagination-progressbar.swiper-pagination-horizontal, .ar-testimonial-fraction-wrap .swiper-pagination-progressbar.swiper-pagination-vertical.swiper-pagination-progressbar-opposite, .ar-testimonial-fraction-wrap .swiper-vertical > .swiper-pagination-progressbar.swiper-pagination-progressbar-opposite {
+    left: 0%;
+	right: initial;
+}
+.px-step-video {
+	right: 9%;
+	left: auto;
+    @media #{$xxl,$lg} {
+        right: -10%;
+    }
+    @media #{$xl,$md} {
+        right: -25%;
+    }
+    @media #{$xs} {
+        right: -40%;
+        transform: scale(.6);
+    }
+}
+.px-step-num {
+	right: 40px;
+	left: auto;
+}
+.px-social-mail a span {
+	margin-left: 20px;
+	margin-right: 0;
+}
+.design-footer-widget-input-icon {
+	left: 10px;
+	right: auto;
+}
+.design-footer-widget-input input {
+	padding-left: 60px;
+    padding-right: 35px;
+}
+.px-line-lr::after {
+	left: 0;
+	right: auto;
+}
+.design-footer-widget-info a {
+	display: inline-block;
+}
+.design-footer-right {
+	padding-right: 160px;
+	padding-left: 0;
+    @media #{$xxl}{
+        padding-right: 60px;
+    }
+    @media #{$xl,$md,$xs}{
+        padding-right: 0;
+    }
+}
+.design-copyright-backtoTop a span {
+	margin-right: 8px;
+	margin-left: 0;
+}
+.px-header-menu > nav > ul > li:not(:last-child) {
+    @media #{$xl}{
+        margin-left: 10px;
+    }
+    @media #{$lg}{
+        margin-left: 20px;
+    }
+}
+.px-hero-5-category:hover span {
+	transform: translateX(10px) translateY(-2px);
+}
+.px-step-title {
+    @media #{$xxl,$xl,$lg,$md} {
+        font-size: 70px;
+    }
+}
+.px-step-card-content span {
+    @media #{$xxl,$xl,$lg,$md} {
+        font-size: 200px;
+    }
+}
+.am-skill-item ul li span::before {
+	margin-left: 12px;
+	margin-right: 0;
+}
+.am-capsule-style .px-capsule-title-wrapper {
+	padding: 60px 60px 0 0px;
+}
+.px-award-item .row [class*="col-"]:nth-child(3) .px-award-nomination {
+	padding-right: 120px;
+	padding-left: 0;
+	@media #{$xl} {
+		padding-right: 35px;
+	}
+	@media #{$lg}{
+		padding-right: 50px;
+	}
+	@media #{$md,$xs}{
+		padding-right: 0px;
+	}
+}
+.px-inner-about-1-video video {
+	margin-right: -55px;
+	margin-left: 0;
+	@media #{$xl}{
+		margin-right: -35%;
+	}
+}
+.px-funfact-inner-style .ar-funfact-item {
+	box-shadow: 1px 0 0 0 #E11010;
+}
+.aus-service-content span {
+	margin-left: 40px;
+	margin-right: 0;
+}
+
+
+// inner page rtl css here
+.postbox-tag i svg {
+	margin-right: 0;
+	margin-left: 4px;
+}
+.postbox-details-tag span:last-child {
+	padding-left: 0;
+	margin-left: 0;
+	padding-right: 9px;
+	margin-right: 9px;
+}
+.postbox-details-tag span:last-child::after {
+	left: auto;
+	right: 1px;
+}
+.postbox-author-img {
+	margin-right: 0;
+	margin-left: 15px;
+}
+.postbox-details-meta > div:not(:first-child) {
+	padding-left: 0;
+	margin-left: 0;
+	padding-right: 16px;
+	margin-right: 16px;
+}
+.postbox-meta i svg {
+	margin-right: 0;
+	margin-left: 4px;
+}
+.postbox-details-meta > div:not(:first-child)::after {
+	left: auto;
+	right: 0;
+}
+.postbox-wrapper {
+	margin-right: 0;
+	margin-left: 20px;
+}
+.postbox-details-quote-box i {
+	margin-right: 0;
+	margin-left: 25px;
+}
+.postbox-details-list ul li {
+	padding-left: 0;
+	padding-right: 20px;
+}
+.postbox-details-list ul li::before {
+	left: auto;
+	right: 0;
+}
+.postbox-details-tag span {
+	margin-right: 0;
+	margin-left: 15px;
+}
+.tagcloud a:not(:last-child) {
+	margin-right: 0;
+	margin-left: 5px;
+}
+.postbox-details-author .sidebar-widget-author-img {
+	margin-right: 0;
+	margin-left: 30px;
+}
+.postbox__comment-avater{
+	margin-right: 0;
+	margin-left: 30px;
+}
+.postbox__comment ul {
+	margin-right: 0;
+	margin-left: 75px;
+}
+.postbox__comment-reply a span {
+	margin-left: 0;
+	margin-right: 6px;
+}
+.sidebar-search button {
+	right: auto;
+	left: 25px;
+}
+.sidebar-search input {
+	padding: 0 25px;
+	padding-left: 50px;
+}
+.rc-post-thumb {
+	margin-right: 0;
+	margin-left: 30px;
+}
+
+.tp-section-subtitle {
+	margin-right: 0;
+	margin-left: 15px;
+}
+.tp-section-subtitle.pre::before {
+	margin-right: 0;
+	margin-left: 12px;
+}
+.px-contact-inf-social a:not(:last-of-type) {
+	margin-right: 0;
+	margin-left: 40px;
+	@media #{$xl}{
+		margin-left: 20px;
+	}
+	@media #{$lg}{
+		margin-left: 8px;
+	}
+}
+.tp-portfolio-parallax-slider-wrapper {
+	direction: ltr;
+}
+.pf-3-hero-social-text span i {
+	margin-left: 0;
+	margin-right: 20px;
+}
+.px-portfolio-details-btn span {
+	margin-left: 0;
+	margin-right: 15px;
+}
+.px-pd-4-about-list ul li {
+	padding-left: 0;
+	padding-right: 18px;
+}
+.px-pd-4-about-list ul li::before {
+	left: auto;
+	right: 0;
+}
+.px-pd-4-about-title svg {
+	margin-left: 0;
+	margin-right: 5px;
+}
+.px-pd-4-work-item-title {
+	margin-right: 0;
+	margin-left: 45px;
+}
+.px-btn-slide span {
+	margin-left: 0;
+	margin-right: 118px;
+}
+.inner-service-1-category-item span::before {
+	margin-right: 0;
+	margin-left: 12px;
+}
+.inner-service-1-text p {
+	padding-right: 0;
+	padding-left: 100px;
+}

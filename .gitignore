@@ -1,0 +1,18 @@
+# macOS
+.DS_Store
+**/.DS_Store
+
+# SQL yedekler
+*.sql
+
+# Yüklenen medya (sunucuya özel)
+pixora/uploads/*
+!pixora/uploads/.gitkeep
+
+# PHP hata logları
+*.log
+error_log
+
+# Geçici dosyalar
+*.tmp
+*.bak

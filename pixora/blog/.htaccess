@@ -1,0 +1,16 @@
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /blog/
+
+  # Gerçek dosya/dizin varsa dokunma
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Slug isteklerini index.php'ye yönlendir
+  RewriteRule ^(.+)$ index.php [L,QSA]
+</IfModule>
+
+ErrorDocument 404 /blog/index.php

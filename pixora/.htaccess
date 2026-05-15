@@ -1,0 +1,110 @@
+DirectoryIndex index.php
+
+# ── PHP Upload Limitleri (50 MB video yüklemesi için) ─────────
+<IfModule mod_php.c>
+  php_value upload_max_filesize 50M
+  php_value post_max_size       55M
+  php_value memory_limit        128M
+  php_value max_execution_time  300
+  php_value max_input_time      300
+</IfModule>
+<IfModule mod_php8.c>
+  php_value upload_max_filesize 50M
+  php_value post_max_size       55M
+  php_value memory_limit        128M
+  php_value max_execution_time  300
+  php_value max_input_time      300
+</IfModule>
+<IfModule mod_php7.c>
+  php_value upload_max_filesize 50M
+  php_value post_max_size       55M
+  php_value memory_limit        128M
+  php_value max_execution_time  300
+  php_value max_input_time      300
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Statik dosyalar ve gerçek dizinleri geç
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # .php uzantılı istekler doğrudan geçsin
+  RewriteCond %{REQUEST_URI} \.php($|\?) [NC]
+  RewriteRule ^ - [L]
+
+  # Diğer tüm istekleri router.php'ye yönlendir — _url parametresi ile
+  # Bu sayede LiteSpeed/Apache farkı olmadan orijinal URL her zaman $_GET['_url']'de
+  RewriteRule ^(.*)$ router.php?_url=/$1 [L,QSA]
+</IfModule>
+
+# mod_rewrite yoksa FallbackResource dener
+FallbackResource /router.php
+
+# Hiçbiri çalışmazsa 404 ErrorDocument
+ErrorDocument 404 /router.php
+
+# ── Brotli (önce dene) ────────────────────────────────────────
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/css text/xml
+  AddOutputFilterByType BROTLI_COMPRESS application/javascript application/json
+  AddOutputFilterByType BROTLI_COMPRESS image/svg+xml font/woff font/woff2
+  AddOutputFilterByType BROTLI_COMPRESS application/font-woff2
+</IfModule>
+
+# ── Gzip (Brotli yoksa) ───────────────────────────────────────
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml
+  AddOutputFilterByType DEFLATE application/javascript application/json
+  AddOutputFilterByType DEFLATE image/svg+xml font/woff font/woff2
+  AddOutputFilterByType DEFLATE application/font-woff2
+  # Zaten sıkıştırılmış formatları atla
+  SetEnvIfNoCase Request_URI \.(?:gif|jpe?g|jpg|png|webp|woff2)$ no-gzip dont-vary
+</IfModule>
+
+# ── Keep-Alive ─────────────────────────────────────────────────
+<IfModule mod_headers.c>
+  Header set Connection keep-alive
+</IfModule>
+
+# ── Önbellek (Expires) ────────────────────────────────────────
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg              "access plus 6 months"
+  ExpiresByType image/jpg               "access plus 6 months"
+  ExpiresByType image/png               "access plus 6 months"
+  ExpiresByType image/webp              "access plus 6 months"
+  ExpiresByType image/gif               "access plus 6 months"
+  ExpiresByType image/svg+xml           "access plus 6 months"
+  ExpiresByType image/x-icon            "access plus 1 year"
+  ExpiresByType font/woff2              "access plus 1 year"
+  ExpiresByType font/woff               "access plus 1 year"
+  ExpiresByType application/font-woff2  "access plus 1 year"
+  ExpiresByType text/css                "access plus 3 months"
+  ExpiresByType application/javascript  "access plus 3 months"
+  ExpiresByType text/javascript         "access plus 3 months"
+  ExpiresByType text/html               "access plus 5 minutes"
+</IfModule>
+
+# ── Cache-Control Headers ─────────────────────────────────────
+<IfModule mod_headers.c>
+  <FilesMatch "\.(woff2|woff|ttf|otf)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(jpg|jpeg|png|gif|webp|svg|ico)$">
+    Header set Cache-Control "public, max-age=15552000, stale-while-revalidate=86400"
+  </FilesMatch>
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=7776000, stale-while-revalidate=86400"
+  </FilesMatch>
+  # Vary: Accept-Encoding — proxy cache doğru çalışsın
+  <FilesMatch "\.(css|js|html|php)$">
+    Header append Vary Accept-Encoding
+  </FilesMatch>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header unset X-Powered-By
+</IfModule>

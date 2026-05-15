@@ -1,0 +1,45 @@
+RewriteEngine On
+RewriteBase /admin/
+
+# ── Admin paneli arama motorlarından gizle ─────────────────────
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow"
+</IfModule>
+
+# ── PHP Upload Limitleri (50 MB video yüklemesi için) ─────────
+<IfModule mod_php.c>
+  php_value upload_max_filesize 50M
+  php_value post_max_size       55M
+  php_value memory_limit        128M
+  php_value max_execution_time  300
+  php_value max_input_time      300
+</IfModule>
+<IfModule mod_php8.c>
+  php_value upload_max_filesize 50M
+  php_value post_max_size       55M
+  php_value memory_limit        128M
+  php_value max_execution_time  300
+  php_value max_input_time      300
+</IfModule>
+<IfModule mod_php7.c>
+  php_value upload_max_filesize 50M
+  php_value post_max_size       55M
+  php_value memory_limit        128M
+  php_value max_execution_time  300
+  php_value max_input_time      300
+</IfModule>
+
+# Skip real files/directories
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Old .html redirects
+RewriteRule ^(.+)\.html$ $1 [L,R=301]
+
+# Clean URLs: add .php extension
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^(.+)$ $1.php [L]
+
+# Default
+RewriteRule ^$ index.php [L]

@@ -1,0 +1,21 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /uploads/
+Disallow: /includes/
+Disallow: /sql/
+Disallow: /*?lang=tr
+Disallow: /*?lang=ar
+Disallow: /*&lang=tr
+Disallow: /*&lang=ar
+
+# Sitemap konumu
+Sitemap: https://23studios.org/sitemap.xml
+
+# Googlebot: TR/AR parametreli URL'leri tarama, sadece İngilizce indexle
+User-agent: Googlebot
+Disallow: /*?lang=tr
+Disallow: /*?lang=ar
+Disallow: /*&lang=tr
+Disallow: /*&lang=ar
